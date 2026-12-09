@@ -1,5 +1,5 @@
 /* =========================================================
-   Интерактив: тема, меню, появление блоков, счётчики.
+   Интерактив: тема, меню, появление блоков, печать в PDF.
    Без зависимостей. Всё работает и без JS — просто без анимаций.
    ========================================================= */
 (function () {
@@ -125,38 +125,14 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------- 6. Счётчики в блоке статистики ---------- */
-  var counters = document.querySelectorAll('[data-count]');
-
-  function animateCounter(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    if (isNaN(target) || reduceMotion) return;
-
-    var duration = 1100;
-    var start = null;
-
-    function step(now) {
-      if (start === null) start = now;
-      var progress = Math.min((now - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(target * eased);
-      if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = target;
-    }
-    requestAnimationFrame(step);
-  }
-
-  if (counters.length && 'IntersectionObserver' in window) {
-    var counterObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-
-    Array.prototype.forEach.call(counters, function (el) { counterObserver.observe(el); });
+  /* ---------- 6. Печать / сохранение в PDF ---------- */
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      /* перед печатью раскрываем все блоки, чтобы ничего не пропало */
+      Array.prototype.forEach.call(revealItems, function (el) { el.classList.add('is-in'); });
+      window.print();
+    });
   }
 
   /* ---------- 7. Текущий год в футере ---------- */
