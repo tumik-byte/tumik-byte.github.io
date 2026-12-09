@@ -30,7 +30,7 @@
 | Технологии | `<ul class="chips">` |
 | Почта и соцсети | `<section id="contact">`, ссылки `mailto:` и `https://...` |
 
-Не забудьте заменить `hello@example.com` и ссылки на GitHub / Telegram / LinkedIn.
+Не забудьте заменить `tumik@live.ru` и ссылки на GitHub / Telegram / LinkedIn.
 
 ### Цвета и шрифт
 
