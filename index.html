@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иван Соколов — Fullstack-разработчик</title>
+<meta name="description" content="Иван Соколов — fullstack-разработчик. Создаю быстрые и понятные веб-продукты: от идеи и прототипа до продакшена.">
+<meta name="author" content="Иван Соколов">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080b12">
+
+<!-- Open Graph / соцсети -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Иван Соколов — Fullstack-разработчик">
+<meta property="og:description" content="Создаю быстрые и понятные веб-продукты: от идеи и прототипа до продакшена.">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<script>
+  /* Тема применяется до отрисовки, чтобы не было вспышки светлого фона */
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
+    } catch (e) { /* приватный режим — оставляем тёмную тему */ }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">ИС</span>
+      <span class="brand-text">Иван Соколов</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#work">Проекты</a>
+      <a href="#stack">Стек</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <a class="btn btn-ghost header-cta" href="#contact">Написать</a>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+      <span class="grid-fade"></span>
+    </div>
+
+    <div class="container hero-inner">
+      <p class="badge reveal"><span class="dot" aria-hidden="true"></span> Открыт к новым проектам</p>
+
+      <h1 class="reveal" style="--d:60ms">
+        Привет, я <span class="grad">Иван&nbsp;Соколов</span>
+      </h1>
+
+      <p class="lead reveal" style="--d:120ms">
+        Fullstack-разработчик. Превращаю идеи в быстрые и понятные веб-продукты —
+        от первого прототипа до продакшена.
+      </p>
+
+      <div class="hero-cta reveal" style="--d:180ms">
+        <a class="btn btn-primary" href="#work">
+          Смотреть проекты
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-soft" href="#contact">Обсудить задачу</a>
+      </div>
+
+      <dl class="stats reveal" style="--d:240ms">
+        <div class="stat">
+          <dt>Опыта в разработке</dt>
+          <dd><span data-count="6">6</span>+ лет</dd>
+        </div>
+        <div class="stat">
+          <dt>Запущенных проектов</dt>
+          <dd><span data-count="40">40</span>+</dd>
+        </div>
+        <div class="stat">
+          <dt>Средний Lighthouse</dt>
+          <dd><span data-count="98">98</span>/100</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= ОБО МНЕ ================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Обо мне</p>
+        <h2>Код, который приятно поддерживать</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Шесть лет я строю веб-интерфейсы и сервисы: интернет-магазины, личные кабинеты,
+            внутренние инструменты и лендинги. Люблю задачи, где нужно соединить скорость,
+            аккуратный дизайн и понятный код.
+          </p>
+          <p>
+            Работаю полным циклом — сам верстаю, пишу фронтенд и бэкенд, настраиваю деплой
+            и слежу за метриками после релиза. На каждом этапе держу заказчика в курсе:
+            короткие демо вместо длинных отчётов.
+          </p>
+          <p class="muted-note">
+            Сейчас свободен для новых проектов и открыт к долгосрочному сотрудничеству.
+          </p>
+        </div>
+
+        <ul class="features reveal" style="--d:120ms">
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+            </span>
+            <div>
+              <h3>Быстро</h3>
+              <p>Лёгкие бандлы, отложенная загрузка и внимание к Core Web Vitals.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+            </span>
+            <div>
+              <h3>Понятно</h3>
+              <p>Читаемый код, тесты и документация, в которой разберётся новый человек.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><path d="M5 16l7 5 7-5"/></svg>
+            </span>
+            <div>
+              <h3>Надёжно</h3>
+              <p>Обработка ошибок, логи и мониторинг — а не «у меня локально работает».</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРОЕКТЫ ================= -->
+  <section class="section section-alt" id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Портфолио</p>
+        <h2>Избранные проекты</h2>
+        <p class="section-sub">Несколько работ, которыми я особенно доволен.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-art card-art-1" aria-hidden="true">
+            <span class="art-window"><i></i><i></i><i></i></span>
+            <span class="art-bar"></span><span class="art-bar short"></span>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">E-commerce · 2025</p>
+            <h3>Магазин мебели «Дуб»</h3>
+            <p>Витрина на 4 000 товаров, фильтры без перезагрузки и оформление заказа в три шага.</p>
+            <ul class="tags">
+              <li>Next.js</li><li>TypeScript</li><li>Strapi</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:100ms">
+          <div class="card-art card-art-2" aria-hidden="true">
+            <span class="art-ring"></span>
+            <span class="art-ring small"></span>
+            <span class="art-line"></span>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">SaaS · 2024</p>
+            <h3>Панель аналитики вызовов</h3>
+            <p>Интерфейс для колл-центра: живые графики, расшифровки звонков и отчёты в один клик.</p>
+            <ul class="tags">
+              <li>React</li><li>Go</li><li>ClickHouse</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--d:200ms">
+          <div class="card-art card-art-3" aria-hidden="true">
+            <span class="art-doc"></span>
+            <span class="art-doc back"></span>
+            <span class="art-check">✓</span>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">Веб-сервис · 2024</p>
+            <h3>Онлайн-редактор смет</h3>
+            <p>Совместная работа над сметами в реальном времени, экспорт в Excel и история версий.</p>
+            <ul class="tags">
+              <li>Vue 3</li><li>Node.js</li><li>PostgreSQL</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <p class="more-link reveal">
+        <a class="link-arrow" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          Больше кода на GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= СТЕК ================= -->
+  <section class="section" id="stack">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Технологии</p>
+        <h2>С чем работаю каждый день</h2>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-group reveal">
+          <h3>Фронтенд</h3>
+          <ul class="chips">
+            <li>TypeScript</li><li>React</li><li>Vue&nbsp;3</li><li>Next.js</li>
+            <li>Vite</li><li>Tailwind</li><li>CSS&nbsp;Architecture</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal" style="--d:90ms">
+          <h3>Бэкенд</h3>
+          <ul class="chips">
+            <li>Node.js</li><li>Go</li><li>PostgreSQL</li><li>Redis</li>
+            <li>REST&nbsp;&&nbsp;GraphQL</li><li>Docker</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal" style="--d:180ms">
+          <h3>Инструменты</h3>
+          <ul class="chips">
+            <li>Git</li><li>GitHub&nbsp;Actions</li><li>Figma</li><li>Playwright</li>
+            <li>Sentry</li><li>Linux</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КОНТАКТЫ ================= -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <p class="eyebrow">Контакты</p>
+        <h2>Давайте сделаем что-то хорошее</h2>
+        <p class="contact-text">
+          Расскажите о задаче — отвечу в течение дня и предложу, с чего начать.
+          Консультация по вашему проекту бесплатная.
+        </p>
+
+        <a class="btn btn-primary btn-lg" href="mailto:hello@example.com?subject=Проект">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m4 6 8 6 8-6"/></svg>
+          hello@example.com
+        </a>
+
+        <ul class="socials">
+          <li>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.5 5.5 0 0 0 19 3.5a5 5 0 0 0-.1-3.7S17.5-.6 15 1.2a13 13 0 0 0-7 0C5.5-.6 4.1.1 4.1.1A5 5 0 0 0 4 3.8 5.5 5.5 0 0 0 2.5 7.5c0 5.4 3.3 6.6 6.5 7a3.4 3.4 0 0 0-1 2.6V21"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-3 16-6-4-3 3v-5L4 12l17-8Z"/></svg>
+              Telegram
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4.5v.1M10 20V9m0 4c0-2.5 1.8-4 4-4s4 1.5 4 4v7"/></svg>
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Иван Соколов. Сделано с вниманием к деталям.</p>
+    <a class="to-top" href="#top" aria-label="Наверх">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
