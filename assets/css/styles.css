@@ -692,7 +692,7 @@ ul, ol { list-style: none; }
   .about-lead { font-size: 9.5pt; }
   .muted-note { margin-top: 5pt; font-size: 8.5pt; padding-left: 8pt; }
 
-  .skill-grid { grid-template-columns: repeat(4, 1fr); gap: 3pt; }
+  .skill-grid { grid-template-columns: repeat(3, 1fr); gap: 3pt; }
   .skill { padding: 4pt 6pt; gap: 5pt; border-radius: 4pt; background: none; break-inside: avoid; }
   .skill p { font-size: 8pt; line-height: 1.35; }
   .skill-num { font-size: 6.5pt; }
